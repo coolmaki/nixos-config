@@ -34,12 +34,22 @@ flag and no graphical-environment gate — all modules are always active.
 
 The graphical environment is the `desktop` module, split into submodules:
 
-- `window-manager/` — Hyprland (config under its `ui/`).
-- `shell/` — Quickshell (config under its `ui/`) and the `qslock` pam service.
-- `wallpaper/` — wallpapers and the `set-wallpaper` script.
+- `window-manager/` — Hyprland compositor (config under its `ui/`).
+- `shell/` — Quickshell (config under its `ui/`) and the `qslock` PAM service.
+- `wallpaper/` — Wallpapers, the `awww` daemon, and the `set-wallpaper` script.
+- `browser/` — Web browser (zen-browser).
+- `terminal/` — Shell (zsh), prompt (starship), terminal emulators (foot, ghostty).
+- `files/` — File manager and preview tools (yazi).
+- `theme/` — System theming (catppuccin-gtk).
+- `editor/` — GUI editor (vscode).
+- `apps/` — General-purpose GUI applications (obsidian, projectlibre).
+- `audio/` — Sound server (pipewire with PulseAudio compatibility).
+- `cursor/` — Cursor theme (capitaine-cursors, XCURSOR variables).
+- `fonts/` — Font packages (nerd-fonts).
+- `clipboard/` — Clipboard management (wl-clipboard, cliphist).
+- `controls/` — Media and brightness controls (playerctl, brightnessctl).
 
-`modules/desktop/default.nix` is the glue: SDDM, graphics, pipewire, fonts,
-polkit, and the Home Manager xdg symlinks for hypr/quickshell.
+`modules/desktop/default.nix` is the glue: SDDM, graphics, polkit, and upower.
 
 ### Data flow
 
@@ -49,27 +59,39 @@ flake.nix
        ├─ home-manager.nixosModules.home-manager
        ├─ system.nix        (composition root — imports all modules, defines host.*)
        │    ├─ whitelist
-       │    ├─ utils
-       │    ├─ ai
+       │    ├─ tools
        │    ├─ dev
+       │    │    ├─ nodejs
+       │    │    ├─ c
+       │    │    └─ dotnet
        │    ├─ containers
-       │    ├─ browser
-       │    ├─ terminal
-       │    ├─ files
-       │    ├─ learning
-       │    ├─ theme
        │    └─ desktop
        │         ├─ window-manager
        │         ├─ shell
-       │         └─ wallpaper
+       │         ├─ wallpaper
+       │         ├─ browser
+       │         ├─ terminal
+       │         ├─ files
+       │         ├─ theme
+       │         ├─ editor
+       │         ├─ apps
+       │         ├─ audio
+       │         ├─ cursor
+       │         ├─ fonts
+       │         ├─ clipboard
+       │         └─ controls
+       │              ├─ media
+       │              └─ brightness
        ├─ home/<user>        (per-user Home Manager config)
        └─ hosts/<hostname>   (hardware, hostname, locale, user, stateVersion)
 ```
 
 ### Adding a new module
 
-1. Create `modules/<name>/default.nix`.
-2. Add it to the `imports` list in `system.nix`.
+1. Create `modules/<name>/default.nix` (or `modules/desktop/<name>/default.nix`
+   for desktop submodules).
+2. Add it to the `imports` list in `system.nix` (top-level) or
+   `modules/desktop/default.nix` (desktop submodule).
 3. If the module pulls in unfree packages, add them to
    `modules/whitelist/default.nix`.
 
@@ -86,17 +108,27 @@ flake.nix
 ```
 system.nix (composition root)
  ├── whitelist
- ├── utils
- ├── ai
+ ├── tools
  ├── dev
+ │    ├── nodejs
+ │    ├── c
+ │    └── dotnet
  ├── containers
- ├── browser
- ├── terminal
- ├── files
- ├── learning
- ├── theme
  └── desktop
       ├── window-manager
       ├── shell
-      └── wallpaper
+      ├── wallpaper
+      ├── browser
+      ├── terminal
+      ├── files
+      ├── theme
+      ├── editor
+      ├── apps
+      ├── audio
+      ├── cursor
+      ├── fonts
+      ├── clipboard
+      └── controls
+           ├── media
+           └── brightness
 ```

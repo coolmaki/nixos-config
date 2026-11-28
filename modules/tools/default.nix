@@ -1,7 +1,9 @@
 { config, lib, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
-    obsidian
-    projectlibre
+    unzip
+    fastfetch
+    ripgrep
+    fd
   ];
 }

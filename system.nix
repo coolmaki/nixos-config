@@ -3,15 +3,9 @@
 {
   imports = [
     ./modules/whitelist
-    ./modules/utils
-    ./modules/ai
+    ./modules/tools
     ./modules/dev
     ./modules/containers
-    ./modules/browser
-    ./modules/terminal
-    ./modules/files
-    ./modules/learning
-    ./modules/theme
     ./modules/desktop
   ];
 
@@ -38,6 +32,17 @@
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
     environment.systemPackages = with pkgs; [ pciutils usbutils ];
+
+    networking.networkmanager.enable = true;
+
+    time.timeZone = "Australia/Brisbane";
+    i18n.defaultLocale = "en_AU.UTF-8";
+    console.keyMap = "us";
+
+    users.users.${config.host.user} = {
+      isNormalUser = true;
+      extraGroups = [ "wheel" "networkmanager" "video" "audio" "input" ];
+    };
 
     home-manager.useGlobalPkgs = true;
     home-manager.useUserPackages = true;
