@@ -7,8 +7,8 @@ manager (SDDM), and all desktop submodules.
 
 | Submodule | Path | Description |
 |-----------|------|-------------|
-| window-manager | `modules/desktop/window-manager/` | Hyprland compositor (config in `ui/`) |
-| shell | `modules/desktop/shell/` | Quickshell (config in `ui/`), qslock PAM |
+| window-manager | `modules/desktop/window-manager/` | Hyprland compositor (config in `config/`) |
+| shell | `modules/desktop/shell/` | Quickshell (config in `config/`), qslock PAM |
 | wallpaper | `modules/desktop/wallpaper/` | Wallpapers, awww daemon, `set-wallpaper` script |
 | browser | `modules/desktop/browser/` | Web browser (zen-browser) |
 | terminal | `modules/desktop/terminal/` | zsh, starship, foot, ghostty |

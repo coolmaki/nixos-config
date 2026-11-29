@@ -12,6 +12,6 @@ in {
 
   home-manager.users.${config.host.user} = { config, ... }: {
     xdg.configFile."quickshell".source =
-      config.lib.file.mkOutOfStoreSymlink "${repo}/modules/desktop/shell/ui";
+      config.lib.file.mkOutOfStoreSymlink "${repo}/modules/desktop/shell/config";
   };
 }

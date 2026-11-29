@@ -9,6 +9,6 @@ in {
 
   home-manager.users.${config.host.user} = { config, ... }: {
     xdg.configFile."hypr".source =
-      config.lib.file.mkOutOfStoreSymlink "${repo}/modules/desktop/window-manager/ui";
+      config.lib.file.mkOutOfStoreSymlink "${repo}/modules/desktop/window-manager/config";
   };
 }

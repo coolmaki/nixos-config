@@ -34,8 +34,8 @@ flag and no graphical-environment gate — all modules are always active.
 
 The graphical environment is the `desktop` module, split into submodules:
 
-- `window-manager/` — Hyprland compositor (config under its `ui/`).
-- `shell/` — Quickshell (config under its `ui/`) and the `qslock` PAM service.
+- `window-manager/` — Hyprland compositor (config under its `config/`).
+- `shell/` — Quickshell (config under its `config/`) and the `qslock` PAM service.
 - `wallpaper/` — Wallpapers, the `awww` daemon, and the `set-wallpaper` script.
 - `browser/` — Web browser (zen-browser).
 - `terminal/` — Shell (zsh), prompt (starship), terminal emulators (foot, ghostty).
