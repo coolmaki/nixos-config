@@ -1,8 +1,10 @@
 { config, lib, pkgs, ... }:
 {
   imports = [
-    ./nodejs
     ./c
+    ./dotnet
+    ./nodejs
+    ./zig
   ];
 
   environment.systemPackages = with pkgs; [
