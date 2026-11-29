@@ -39,7 +39,7 @@ local terminal    = "foot"
 local fileManager = "foot yazi"
 local browser     = "zen-beta"
 local menu        = "qs ipc call launcher toggle"
-local windowsVM   = "sdl-freerdp /v:127.0.0.1:3389 /u:maki /p:windows /cert:ignore +gfx /network:lan +clipboard /dynamic-resolution /scale:140"
+local windowsVM   = "sdl-freerdp /v:127.0.0.1:3389 /u:makidotnet@gmail.com /cert:ignore +gfx +clipboard /dynamic-resolution"
 
 
 -------------------
@@ -287,9 +287,11 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Return",        hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + Return",hl.dsp.exec_cmd(browser))
--- Windows 11 VM (sdl-freerdp). SDL shortcuts: Right Shift + G = release keyboard grab,
--- Right Shift + Enter = toggle SDL fullscreen (avoid — let Hyprland's windowrulev2 handle it).
+-- Windows 11 VM (sdl-freerdp). Floats by default (best scaling).
+-- SDL shortcut: Right Shift + G = release keyboard grab.
+-- Toggle fullscreen: Ctrl + Super + F.
 hl.bind(mainMod .. " + SHIFT + W",     hl.dsp.exec_cmd(windowsVM))
+hl.bind(mainMod .. " + CTRL + F",     hl.dsp.window.fullscreen())
 local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -402,6 +404,12 @@ hl.window_rule({
     name    = "terminal-opacity",
     match   = { class = "^(foot|ghostty)$" },
     opacity = "0.95 override 0.75 override",
+})
+
+hl.window_rule({
+    name  = "windows-vm-float",
+    match = { class = "freerdp" },
+    float = true,
 })
 
 

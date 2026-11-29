@@ -28,7 +28,7 @@ Scope {
         anchors { top: true; left: true; right: true; bottom: true }
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.layer: WlrLayer.Top
 
         // Only the island is clickable; clicks anywhere else pass through
         // to whatever is behind the bar.
