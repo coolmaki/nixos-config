@@ -49,6 +49,7 @@ Scope {
                 spacing: 16
 
                 Workspaces { anchors.verticalCenter: parent.verticalCenter }
+                WindowsVmIndicator { anchors.verticalCenter: parent.verticalCenter }
                 NetworkIndicator { anchors.verticalCenter: parent.verticalCenter }
                 BatteryIndicator { anchors.verticalCenter: parent.verticalCenter }
                 Time { anchors.verticalCenter: parent.verticalCenter }
