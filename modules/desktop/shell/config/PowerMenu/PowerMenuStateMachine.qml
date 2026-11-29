@@ -99,7 +99,7 @@ QtObject {
                 break
             }
 
-            if (mode === State.Shutdown && selected === PowerMenuTile.Shutdown) {
+            if (mode === PowerMenuStateMachine.Shutdown && selected === PowerMenuTile.Shutdown) {
                 exitCode = 0
                 stderr = ""
                 execRequested(["systemctl", "poweroff"])
