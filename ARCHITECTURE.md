@@ -51,6 +51,15 @@ The graphical environment is the `desktop` module, split into submodules:
 
 `modules/desktop/default.nix` is the glue: SDDM, graphics, polkit, and upower.
 
+### Virtualization module
+
+The `virtualization` module groups container and VM runtimes:
+
+- `containers/` — Podman container runtime.
+- `vm/` — Windows 11 VM via [dockur/windows](https://github.com/dockur/windows)
+  running inside podman with KVM acceleration. Provides `w11-start`,
+  `w11-stop`, and `w11-status` scripts. Accessed via RDP.
+
 ### Data flow
 
 ```
@@ -64,7 +73,9 @@ flake.nix
        │    │    ├─ nodejs
        │    │    ├─ c
        │    │    └─ dotnet
-       │    ├─ containers
+       │    ├─ virtualization
+       │    │    ├─ containers
+       │    │    └─ vm
        │    └─ desktop
        │         ├─ window-manager
        │         ├─ shell
@@ -113,7 +124,9 @@ system.nix (composition root)
  │    ├── nodejs
  │    ├── c
  │    └── dotnet
- ├── containers
+ ├── virtualization
+ │    ├── containers
+ │    └── vm
  └── desktop
       ├── window-manager
       ├── shell

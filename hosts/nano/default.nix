@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./kbd-backlight.nix
   ];
 
   boot.loader = {

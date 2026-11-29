@@ -35,9 +35,11 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal = "foot"
+local terminal    = "foot"
 local fileManager = "foot yazi"
+local browser     = "zen-beta"
 local menu        = "qs ipc call launcher toggle"
+local windowsVM   = "sdl-freerdp /v:127.0.0.1:3389 /u:maki /p:windows /cert:ignore +gfx /network:lan +clipboard /dynamic-resolution /scale:140"
 
 
 -------------------
@@ -64,6 +66,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("hyprctl setcursor capitaine-cursors 24")
   hl.exec_cmd("awww-daemon &")
   hl.exec_cmd("sleep 1 && set-wallpaper 1")
+  hl.exec_cmd("windowrulev2 = fullscreen, class:^(sdl-freerdp)$")
 end)
 
 -------------------------------
@@ -282,7 +285,11 @@ hl.device({
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + Return",        hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + SHIFT + Return",hl.dsp.exec_cmd(browser))
+-- Windows 11 VM (sdl-freerdp). SDL shortcuts: Right Shift + G = release keyboard grab,
+-- Right Shift + Enter = toggle SDL fullscreen (avoid — let Hyprland's windowrulev2 handle it).
+hl.bind(mainMod .. " + SHIFT + W",     hl.dsp.exec_cmd(windowsVM))
 local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -396,3 +403,5 @@ hl.window_rule({
     match   = { class = "^(foot|ghostty)$" },
     opacity = "0.95 override 0.75 override",
 })
+
+

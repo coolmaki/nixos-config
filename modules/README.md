@@ -10,8 +10,15 @@ enabled unconditionally for every host.
 | desktop | `modules/desktop/` | Graphical environment and all desktop submodules |
 | tools | `modules/tools/` | General-purpose CLI tools (unzip, fastfetch, ripgrep, fd) |
 | dev | `modules/dev/` | Development tools (git, neovim, gh, opencode) and tech-stack toolchains |
-| containers | `modules/containers/` | Container runtime (podman) |
+| virtualization | `modules/virtualization/` | Container runtime (podman) and Windows 11 VM |
 | whitelist | `modules/whitelist/` | Unfree/insecure package license whitelisting |
+
+## Virtualization submodules
+
+| Module | Path | Description |
+|--------|------|-------------|
+| containers | `modules/virtualization/containers/` | Container runtime (podman) |
+| vm | `modules/virtualization/vm/` | Windows 11 VM (dockur/windows via podman) |
 
 ## Desktop submodules
 

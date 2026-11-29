@@ -5,7 +5,7 @@
     ./modules/whitelist
     ./modules/tools
     ./modules/dev
-    ./modules/containers
+    ./modules/virtualization
     ./modules/desktop
   ];
 
