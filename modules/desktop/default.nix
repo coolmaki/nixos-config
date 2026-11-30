@@ -13,6 +13,7 @@
     ./audio
     ./cursor
     ./fonts
+    ./bluetooth
     ./clipboard
     ./controls
   ];
