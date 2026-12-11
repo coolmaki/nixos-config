@@ -13,41 +13,41 @@ Singleton {
     // Surface hierarchy
     // ------------------------------------------------------------
 
-    readonly property color bg:       "#1e1e2e"
-    readonly property color neutral:  "#313244"
-    readonly property color overlay:  "#45475a"
-    readonly property color selected: "#45475a"
-    readonly property color border:   "#45475a"
+    readonly property color bg:       "#0d1117"
+    readonly property color neutral:  "#161b22"
+    readonly property color overlay:  "#21262d"
+    readonly property color selected: "#30363d"
+    readonly property color border:   "#30363d"
 
     // ------------------------------------------------------------
     // Text hierarchy
     // ------------------------------------------------------------
 
-    readonly property color primary:   "#cdd6f4"
-    readonly property color secondary: "#a6adc8"
-    readonly property color disabled:  "#6c7086"
+    readonly property color primary:   "#c9d1d9"
+    readonly property color secondary: "#8b949e"
+    readonly property color disabled:  "#484f58"
 
     // ------------------------------------------------------------
     // Semantic — paired content / surface
     // ------------------------------------------------------------
 
     readonly property QtObject accent: QtObject {
-        readonly property color content: "#89b4fa"
-        readonly property color surface: "#1e2a4a"
+        readonly property color content: "#58a6ff"
+        readonly property color surface: "#0d2847"
     }
 
     readonly property QtObject success: QtObject {
-        readonly property color content: "#a6e3a1"
-        readonly property color surface: "#1e2a1e"
+        readonly property color content: "#3fb950"
+        readonly property color surface: "#0d3320"
     }
 
     readonly property QtObject warn: QtObject {
-        readonly property color content: "#f9e2af"
-        readonly property color surface: "#2a261e"
+        readonly property color content: "#d29922"
+        readonly property color surface: "#341a00"
     }
 
     readonly property QtObject error: QtObject {
-        readonly property color content: "#f38ba8"
-        readonly property color surface: "#2a1e24"
+        readonly property color content: "#ff7b72"
+        readonly property color surface: "#490202"
     }
 }

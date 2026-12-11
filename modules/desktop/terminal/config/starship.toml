@@ -2,15 +2,15 @@ add_newline = false
 format = "$directory$git_branch$character"
 
 [directory]
-format = "[](fg:#cba6f7)[ $path ]($style)[](fg:#cba6f7)"
-style = "fg:#1e1e2e bg:#cba6f7"
+format = "[](fg:#bc8cff)[ $path ]($style)[](fg:#bc8cff)"
+style = "fg:#0d1117 bg:#bc8cff"
 truncation_length = 5
 
 [git_branch]
-format = "[](fg:#b4befe)[ $symbol$branch ]($style)[](fg:#b4befe)"
+format = "[](fg:#58a6ff)[ $symbol$branch ]($style)[](fg:#58a6ff)"
 symbol = " "
-style = "fg:#1e1e2e bg:#b4befe"
+style = "fg:#0d1117 bg:#58a6ff"
 
 [character]
-success_symbol = " [](bold #a6e3a1) "
-error_symbol = " [](bold #f38ba8) "
+success_symbol = " [](bold #3fb950) "
+error_symbol = " [](bold #ff7b72) "
