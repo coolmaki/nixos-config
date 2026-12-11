@@ -6,5 +6,6 @@
     ripgrep
     fd
     ffmpeg
+    btop
   ];
 }
