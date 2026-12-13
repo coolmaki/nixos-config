@@ -250,11 +250,27 @@ TestCase {
     // Open / reset
     // ------------------------------------------------------------
 
-    function test_open_resets() {
+    function test_open_resets_from_backoff() {
         lm.state = stateBackoffConst
         lm.password = "abc"
         lm.pendingPassword = "xyz"
         lm.attempts = 5
+        lm.authError = true
+        lm.dispatch(ev(openConst))
+        compare(lm.state, stateReadyConst)
+        compare(lm.password, "")
+        compare(lm.pendingPassword, "")
+        compare(lm.attempts, 0)
+        verify(!lm.authError)
+    }
+
+    function test_open_resets_from_checking() {
+        // After PamSuccess the caller must dispatch Open to reset.
+        // This simulates the unlock-then-relock lifecycle.
+        lm.state = stateCheckingConst
+        lm.password = "abc"
+        lm.pendingPassword = "xyz"
+        lm.attempts = 3
         lm.authError = true
         lm.dispatch(ev(openConst))
         compare(lm.state, stateReadyConst)

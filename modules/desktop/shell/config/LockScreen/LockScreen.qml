@@ -51,7 +51,7 @@ Scope {
     }
 
     function activate(): void {
-        LockScreenEvent.Type.Open
+        lev.type = LockScreenEvent.Type.Open
         fsm.dispatch(lev)
         lock.locked = true
     }
@@ -121,7 +121,7 @@ Scope {
 
         onLockedChanged: {
             if (!locked) {
-                LockScreenEvent.Type.Open
+                lev.type = LockScreenEvent.Type.Open
                 fsm.dispatch(lev)
             }
         }
