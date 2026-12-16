@@ -1,5 +1,9 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 {
+  environment.systemPackages = with pkgs; [
+    easyeffects
+  ];
+
   services.pipewire = {
     enable = true;
     pulse.enable = true;
