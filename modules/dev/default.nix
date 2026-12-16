@@ -3,8 +3,9 @@
   imports = [
     ./c
     ./dotnet
-    ./nodejs
     ./editor
+    ./markdown
+    ./nodejs
     ./zig
   ];
 
