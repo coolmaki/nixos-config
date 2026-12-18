@@ -2,45 +2,63 @@
 
 Modular NixOS configuration with Home Manager integration.
 
+> AI agent working on this repo? Start with **[AGENTS.md](AGENTS.md)**.
+
 ## Quick start
 
 ```bash
-sudo nixos-rebuild switch --flake .#nano
 sudo nixos-rebuild switch --flake .#latte
+sudo nixos-rebuild switch --flake .#nano
 ```
 
 ## Structure
 
 ```
 nixos-config/
-├── flake.nix                  # Entry point — nixosSystem for each host
-├── system.nix                 # Composition root — imports all modules, defines host.*
-├── modules/                   # Feature modules (see modules/README.md)
-│   ├── ai/                    # AI tools
-│   ├── browser/               # Web browser
-│   ├── containers/            # Container runtime
+├── flake.nix                  # Entry point — flake inputs + nixosConfigurations per host
+├── flake.lock                 # Pinned flake inputs
+├── system.nix                 # Composition root — imports all modules, defines host.* options
+├── modules/                   # Feature modules (always active, unconditionally imported)
+│   ├── desktop/               # Graphical environment (Hyprland, Quickshell, SDDM, …)
+│   │   ├── default.nix        # Glue: SDDM, graphics, polkit, upower
+│   │   ├── window-manager/    # Hyprland compositor
+│   │   ├── shell/             # Quickshell + qslock PAM
+│   │   ├── wallpaper/         # Wallpapers, awww daemon, set-wallpaper script
+│   │   ├── browser/           # Web browser (zen-browser)
+│   │   ├── terminal/          # zsh, starship, foot, ghostty
+│   │   ├── files/             # File manager (yazi)
+│   │   ├── theme/             # GTK theming (catppuccin-gtk)
+│   │   ├── editor/            # GUI editor (vscode)
+│   │   ├── apps/              # GUI apps (obsidian, projectlibre)
+│   │   ├── audio/             # PipeWire
+│   │   ├── cursor/            # Cursor theme
+│   │   ├── fonts/             # Font packages
+│   │   ├── clipboard/         # Clipboard management
+│   │   ├── bluetooth/         # Bluetooth
+│   │   └── controls/          # Media + brightness
 │   ├── dev/                   # Development tools
-│   ├── files/                 # File manager
-│   ├── learning/              # Learning tools
-│   ├── terminal/              # Shell + prompt + terminal emulator
-│   ├── theme/                 # GTK theming
-│   ├── utils/                 # General utils
-│   ├── whitelist/             # License whitelisting
-│   └── desktop/               # Graphical environment
-│       ├── window-manager/    # Hyprland (ui/)
-│       ├── shell/             # Quickshell (ui/)
-│       └── wallpaper/         # wallpapers + set-wallpaper
-├── hosts/                     # Host definitions (one directory per machine)
-│   ├── latte/
-│   │   ├── default.nix
-│   │   ├── hardware.nix
-│   │   └── hardware-configuration.nix
-│   └── nano/
-│       ├── default.nix
-│       ├── hardware-configuration.nix
-│       └── firmware/brcm/
-└── home/
-    └── maki/                  # Per-user Home Manager config
+│   │   ├── default.nix        # git, neovim, gh, opencode
+│   │   ├── c/                 # GCC
+│   │   ├── dotnet/            # .NET SDK
+│   │   ├── editor/            # Additional editor tooling
+│   │   ├── markdown/          # Markdown tools
+│   │   ├── nodejs/            # Node.js runtime
+│   │   └── zig/               # Zig toolchain
+│   ├── tools/                 # CLI tools (ripgrep, fd, fastfetch, unzip)
+│   ├── virtualization/        # Containers + VMs
+│   │   ├── containers/        # Podman
+│   │   └── vm/                # Windows 11 VM (dockur/windows via podman+KVM)
+│   └── whitelist/             # Unfree/insecure package license whitelisting
+└── hosts/                     # Per-machine definitions
+    ├── latte/
+    │   ├── default.nix
+    │   ├── hardware.nix
+    │   └── hardware-configuration.nix
+    └── nano/                  # Apple T2 MacBook Pro
+        ├── default.nix
+        ├── firmware.nix
+        ├── hardware-configuration.nix
+        └── kbd-backlight.nix
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for design decisions and conventions.
