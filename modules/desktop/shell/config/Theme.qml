@@ -32,7 +32,8 @@ Singleton {
     // ------------------------------------------------------------
 
     readonly property QtObject accent: QtObject {
-        readonly property color content: "#58a6ff"
+        // readonly property color content: "#58a6ff"
+        readonly property color content: "#be8fff"
         readonly property color surface: "#0d2847"
     }
 

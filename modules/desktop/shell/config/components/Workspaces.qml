@@ -36,9 +36,12 @@ Row {
                 return fw !== null && fw.id === wsId
             }
 
-            implicitWidth: active ? 40 : 10
-            implicitHeight: 10
-            radius: 5
+            readonly property int defaultSize: 10;
+            
+            anchors.verticalCenter: parent.verticalCenter 
+            implicitWidth: active ? 40 : defaultSize
+            implicitHeight: defaultSize
+            radius: defaultSize / 2
             color: active ? Theme.accent.content
                  : occupied ? Theme.secondary
                  : Theme.disabled

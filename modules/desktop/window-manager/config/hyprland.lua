@@ -12,6 +12,8 @@
 -- Please note not all available settings / options are set here.
 -- For a full list, see the wiki
 
+require("focus-center")
+
 -- You can (and should!!) split this configuration into multiple files
 -- Create your files separately and then require them like this:
 -- require("myColors")
@@ -300,7 +302,35 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc call lock lock"))
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("qs ipc call power toggle"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+
+-- Per-workspace focus-center layout toggle
+-- Workspace rules for workspaces 1-10, toggled on/off by keybind.
+local fc_rules = {}
+local fc_enabled = {}
+for i = 1, 10 do
+    local ws = tostring(i)
+    fc_rules[ws] = hl.workspace_rule({ workspace = ws, layout = "lua:focus-center" })
+    fc_rules[ws]:set_enabled(false)
+    fc_enabled[ws] = false
+end
+
+local current_ws = "1"
+hl.on("workspace.active", function(ws)
+    current_ws = ws.name
+end)
+
+-- Toggle focus-center on current workspace (Super + \)
+hl.bind(mainMod .. " + backslash", function()
+    fc_enabled[current_ws] = not fc_enabled[current_ws]
+    fc_rules[current_ws]:set_enabled(fc_enabled[current_ws])
+end)
+
+-- Cycle focus-center overflow windows (Super + Tab, only when active)
+hl.bind(mainMod .. " + TAB", function()
+    if fc_enabled[current_ws] then
+        hl.dispatch(hl.dsp.layout("cycle"))
+    end
+end)
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

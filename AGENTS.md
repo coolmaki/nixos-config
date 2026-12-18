@@ -27,7 +27,7 @@ flake.nix
            │    ├─ containers  — podman
            │    └─ vm          — Windows 11 VM (dockur/windows via podman+KVM)
            └─ desktop
-                ├─ window-manager — Hyprland
+                ├─ window-manager — Hyprland (dwindle default, togglable `focus-center` layout)
                 ├─ shell          — Quickshell + qslock PAM
                 ├─ wallpaper      — wallpapers + awww daemon
                 ├─ browser        — zen-browser
