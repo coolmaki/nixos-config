@@ -79,11 +79,15 @@ flake.nix
        │    ├─ whitelist
        │    ├─ tools
        │    ├─ dev
-       │    │    ├─ nodejs
        │    │    ├─ c
-        │    │    └─ dotnet
-        │    ├─ vpn
-        │    ├─ virtualization
+       │    │    ├─ dotnet
+       │    │    ├─ editor
+       │    │    ├─ markdown
+       │    │    ├─ nodejs
+       │    │    ├─ qml (qt6.qtdeclarative provides qmlls)
+       │    │    └─ zig
+       │    ├─ vpn
+       │    ├─ virtualization
        │    │    ├─ containers
        │    │    └─ vm
        │    └─ desktop
@@ -131,9 +135,13 @@ system.nix (composition root)
  ├── whitelist
  ├── tools
  ├── dev
- │    ├── nodejs
  │    ├── c
- │    └── dotnet
+ │    ├── dotnet
+ │    ├── editor
+ │    ├── markdown
+ │    ├── nodejs
+ │    ├── qml (qt6.qtdeclarative provides qmlls)
+ │    └── zig
  ├── vpn
  ├── virtualization
  │    ├── containers

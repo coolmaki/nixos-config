@@ -23,7 +23,7 @@ flake.nix
       └─ system.nix (composition root)
            ├─ whitelist        — unfree/insecure license whitelisting
            ├─ tools            — CLI tools (ripgrep, fd, fastfetch, unzip)
-           ├─ dev              — dev tools (git, neovim, gh, opencode, gcc, nodejs)
+           ├─ dev              — dev tools (Git with Delta diffs) and language support (QML via qmlls)
            ├─ vpn              — Proton VPN via on-demand wg-quick (sops-nix secrets)
            ├─ virtualization
            │    ├─ containers  — podman
