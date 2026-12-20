@@ -12,6 +12,7 @@ no build/run/test cycle. Changes are applied on the target machine via
 | `system.nix` | Composition root — imports every module, defines `host.*` options |
 | `hosts/<name>/` | Per-machine definitions (hardware, bootloader, locale) |
 | `modules/<name>/` | Feature modules — all packages, services, and Home Manager config |
+| `IDEAS.md` | Future improvements; not a description of implemented features |
 
 ## Architecture
 

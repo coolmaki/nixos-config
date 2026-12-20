@@ -63,3 +63,4 @@ nixos-config/
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for design decisions and conventions.
+Future improvements are tracked in [IDEAS.md](IDEAS.md).
