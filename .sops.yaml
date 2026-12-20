@@ -1,0 +1,14 @@
+# sops-nix configuration
+# Generate an age key on each host first, then replace the placeholder below.
+#
+#   nix shell nixpkgs#age nixpkgs#ssh-to-age --command bash
+#   sudo mkdir -p /var/lib/sops-nix/age
+#   ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key | sudo tee /var/lib/sops-nix/age/keys.txt
+#   sudo chmod 600 /var/lib/sops-nix/age/keys.txt
+#   age-keygen -y /var/lib/sops-nix/age/keys.txt   # → copy output below
+
+creation_rules:
+  - path_regex: secrets/protonvpn\.yaml$
+    key_groups:
+      - age:
+        - age1f878vc5dtaddw6x6tryawldtkmj0pn8807aw97t732ey77tqvdaspa2tcj

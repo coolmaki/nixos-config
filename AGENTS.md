@@ -23,6 +23,7 @@ flake.nix
            ├─ whitelist        — unfree/insecure license whitelisting
            ├─ tools            — CLI tools (ripgrep, fd, fastfetch, unzip)
            ├─ dev              — dev tools (git, neovim, gh, opencode, gcc, nodejs)
+           ├─ vpn              — Proton VPN via on-demand wg-quick (sops-nix secrets)
            ├─ virtualization
            │    ├─ containers  — podman
            │    └─ vm          — Windows 11 VM (dockur/windows via podman+KVM)
@@ -65,6 +66,19 @@ Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch 
 | zen-browser | `github:0xc000022070/zen-browser-flake` | follows nixpkgs, home-manager |
 | awww | `git+https://codeberg.org/LGFae/awww` | Wallpaper daemon |
 | apple-fonts | `github:Lyndeno/apple-fonts.nix` | SF fonts |
+
+## Proton VPN
+
+`modules/vpn/default.nix` defines an **on-demand** `wg-quick-proton.service`
+with a private key decrypted by sops-nix. It must not start at boot. `Super+G`
+starts/stops the service via systemd/polkit; the Quickshell bar watches
+`/run/vpn-status` for tunnel up/down events. This status does not verify a
+successful WireGuard handshake. Check `sudo wg show proton` and the external IP
+when diagnosing connectivity. There is currently **no kill switch**, and VPN
+DNS and IPv6 routing need separate verification before relying on it for privacy.
+The old `networking.wireguard.interfaces.proton` configuration must not be
+restored: its generated target autostarted and its peer replaced the main
+default route.
 
 ## Conventions
 

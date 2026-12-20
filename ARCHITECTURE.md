@@ -60,6 +60,15 @@ The `virtualization` module groups container and VM runtimes:
   running inside podman with KVM acceleration. Provides `w11-start`,
   `w11-stop`, and `w11-status` scripts. Accessed via RDP.
 
+### VPN module
+
+`modules/vpn/` defines an on-demand `wg-quick-proton.service` with a private
+key decrypted by sops-nix. `autostart = false` keeps it out of the boot path.
+Hyprland's `Super+G` bind toggles the service through systemd/polkit, and
+Quickshell watches `/run/vpn-status` for tunnel up/down. Service state does not
+prove a WireGuard handshake; DNS and IPv6 must be checked separately. There is
+no kill switch.
+
 ### Data flow
 
 ```
@@ -72,8 +81,9 @@ flake.nix
        │    ├─ dev
        │    │    ├─ nodejs
        │    │    ├─ c
-       │    │    └─ dotnet
-       │    ├─ virtualization
+        │    │    └─ dotnet
+        │    ├─ vpn
+        │    ├─ virtualization
        │    │    ├─ containers
        │    │    └─ vm
        │    └─ desktop
@@ -124,6 +134,7 @@ system.nix (composition root)
  │    ├── nodejs
  │    ├── c
  │    └── dotnet
+ ├── vpn
  ├── virtualization
  │    ├── containers
  │    └── vm

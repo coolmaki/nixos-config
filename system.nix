@@ -6,6 +6,7 @@
     ./modules/tools
     ./modules/dev
     ./modules/virtualization
+    ./modules/vpn
     ./modules/desktop
   ];
 

@@ -5,7 +5,7 @@ import ".."
 
 Text {
     color: batteryColor
-    font.pixelSize: 20
+    font.pixelSize: 18
     text: batteryIcon
 
     readonly property real battery: Math.ceil(UPower.displayDevice.percentage * 100)

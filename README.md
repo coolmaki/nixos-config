@@ -45,6 +45,7 @@ nixos-config/
 │   │   ├── nodejs/            # Node.js runtime
 │   │   └── zig/               # Zig toolchain
 │   ├── tools/                 # CLI tools (ripgrep, fd, fastfetch, unzip)
+│   ├── vpn/                   # On-demand Proton WireGuard tunnel (sops-nix key)
 │   ├── virtualization/        # Containers + VMs
 │   │   ├── containers/        # Podman
 │   │   └── vm/                # Windows 11 VM (dockur/windows via podman+KVM)

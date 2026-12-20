@@ -332,6 +332,11 @@ hl.bind(mainMod .. " + TAB", function()
     end
 end)
 
+-- Toggle VPN on/off (Super + G)
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd(
+    "if systemctl is-active --quiet wg-quick-proton.service; then systemctl stop wg-quick-proton.service; else systemctl start wg-quick-proton.service; fi"
+))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -441,5 +446,4 @@ hl.window_rule({
     match = { class = "freerdp" },
     float = true,
 })
-
 
