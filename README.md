@@ -64,3 +64,4 @@ nixos-config/
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for design decisions and conventions.
 Future improvements are tracked in [IDEAS.md](IDEAS.md).
+Upstream fixes to pick up are tracked in [UPSTREAM_FIXES.md](UPSTREAM_FIXES.md).
