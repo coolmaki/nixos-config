@@ -55,6 +55,10 @@ flake.nix
 | `latte` | x86_64-linux | GRUB (EFI) | Desktop |
 | `nano` | x86_64-linux | systemd-boot | Apple T2 MacBook Pro (`nixos-hardware.apple-t2`) |
 
+The window-manager module temporarily overrides libinput to 1.33.1 for all
+hosts to avoid a trackpad crash. Remove it once `nixos-unstable` includes the
+fix (tracked in `UPSTREAM_FIXES.md`).
+
 Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch --flake .#latte`.
 
 ## Flake inputs
