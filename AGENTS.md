@@ -61,6 +61,10 @@ fix (tracked in `UPSTREAM_FIXES.md`).
 
 Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch --flake .#latte`.
 
+Boot login uses greetd with its bundled text-only `agreety` greeter on tty1.
+After authentication it launches the Hyprland/UWSM session. Quickshell still
+runs only inside that session; do not assume there is a graphical greeter yet.
+
 ## Flake inputs
 
 | Input | URL | Notes |

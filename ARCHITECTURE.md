@@ -49,7 +49,10 @@ The graphical environment is the `desktop` module, split into submodules:
 - `clipboard/` — Clipboard management (wl-clipboard, cliphist).
 - `controls/` — Media and brightness controls (playerctl, brightnessctl).
 
-`modules/desktop/default.nix` is the glue: SDDM, graphics, polkit, and upower.
+`modules/desktop/default.nix` is the glue: greetd with its built-in text-only
+`agreety` login on tty1, graphics, polkit, and upower. After authentication,
+agreety starts the existing Hyprland/UWSM session. Quickshell remains an
+in-session shell and lock screen; it is not involved in boot login yet.
 
 ### Virtualization module
 
