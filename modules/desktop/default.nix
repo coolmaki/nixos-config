@@ -23,7 +23,10 @@
 
   services.greetd = {
     enable = true;
-    useTextGreeter = false;
+    useTextGreeter = true;
+    settings.default_session.command =
+      "${pkgs.tuigreet}/bin/tuigreet --background matrix --cmd "
+      + lib.escapeShellArg "${config.programs.uwsm.package}/bin/uwsm start -e -D Hyprland hyprland.desktop";
   };
 
   services.upower.enable = true;

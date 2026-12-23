@@ -31,7 +31,7 @@ flake.nix
            │    └─ vm          — Windows 11 VM (dockur/windows via podman+KVM)
            └─ desktop
                 ├─ window-manager — Hyprland (dwindle default, togglable `focus-center` layout)
-                ├─ shell          — Quickshell greeter, session lock + qslock PAM
+                ├─ shell          — Quickshell session lock + qslock PAM
                 ├─ wallpaper      — wallpapers + awww daemon
                 ├─ browser        — zen-browser
                 ├─ terminal       — zsh, starship, foot, ghostty
@@ -62,17 +62,12 @@ fix (tracked in `UPSTREAM_FIXES.md`).
 
 Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch --flake .#latte`.
 
-Boot login uses greetd/Cage to run `modules/desktop/shell/config/greeter.qml`
-as a separate Quickshell instance; its implementation lives in `config/Greeter/`.
-It authenticates through greetd and starts
-the Hyprland/UWSM session only after success. The greeter QML is installed in
-the Nix store because the `greeter` user cannot depend on the user's Home
-Manager config symlink. `modules/desktop/shell/default.nix` packages
-`scripts/start-greeter.sh` unchanged as the greeter launcher and passes the
-host-specific environment variables from the greetd command. Cage and
-Quickshell logs go to the journal under `quickshell-greeter`. If it exits
-nonzero, the launcher falls back to greetd's text-only `agreety` with the
-same session command.
+Boot login uses greetd with `tuigreet --background matrix` on tty1; after
+authentication it starts the existing Hyprland/UWSM session. Quickshell only
+runs inside that session. The former Cage/Quickshell greeter files
+(`config/greeter.qml`, `config/Greeter/`, `scripts/start-greeter.sh`) remain in
+the repo but are not used by greetd; remove them after tuigreet login is
+confirmed working.
 `modules/desktop/shell/config/components/LockScreen.qml` owns the reusable UI;
 its state machine, events, and tests live alongside it. The separate
 `config/SessionLock/SessionLock.qml` handles `qslock` PAM and Wayland session
