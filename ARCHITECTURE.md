@@ -38,8 +38,7 @@ The graphical environment is the `desktop` module, split into submodules:
 - `shell/` — Quickshell (config under its `config/`) and the `qslock` PAM service.
   `config/components/LockScreen.qml` is the reusable password/clock/status UI,
   with its state machine and tests beside it. `config/SessionLock/` wraps that
-  UI with `WlSessionLockSurface` and PAM to unlock the current session. The
-  older `config/greeter.qml` and `config/Greeter/` files are currently unused.
+  UI with `WlSessionLockSurface` and PAM to unlock the current session.
 - `wallpaper/` — Wallpapers and packaging for the commands in root `scripts/`:
   `set-wallpaper` for manual changes and `start-wallpaper` for startup. The
   latter starts `awww-daemon`, waits until `awww query` advertises an output,
@@ -58,9 +57,7 @@ The graphical environment is the `desktop` module, split into submodules:
 
 `modules/desktop/default.nix` is the glue: greetd with text-only tuigreet
 (Matrix animation) on tty1, graphics, polkit, and upower. On successful
-authentication, greetd starts the existing Hyprland/UWSM session. The previous
-graphical greeter launcher, `scripts/start-greeter.sh`, is retained but unused
-until the tuigreet login is confirmed working.
+authentication, greetd starts the existing Hyprland/UWSM session.
 
 ### Virtualization module
 

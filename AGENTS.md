@@ -64,10 +64,7 @@ Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch 
 
 Boot login uses greetd with `tuigreet --background matrix` on tty1; after
 authentication it starts the existing Hyprland/UWSM session. Quickshell only
-runs inside that session. The former Cage/Quickshell greeter files
-(`config/greeter.qml`, `config/Greeter/`, `scripts/start-greeter.sh`) remain in
-the repo but are not used by greetd; remove them after tuigreet login is
-confirmed working.
+runs inside that session; there is no graphical boot greeter.
 `modules/desktop/shell/config/components/LockScreen.qml` owns the reusable UI;
 its state machine, events, and tests live alongside it. The separate
 `config/SessionLock/SessionLock.qml` handles `qslock` PAM and Wayland session
