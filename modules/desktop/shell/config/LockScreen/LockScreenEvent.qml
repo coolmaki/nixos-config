@@ -5,10 +5,10 @@ QtObject {
         Input,
         Backspace,
         Submit,
-        PamSuccess,
-        PamFailed,
-        PamError,
-        PamUnavailable,
+        AuthSuccess,
+        AuthFailed,
+        AuthError,
+        AuthUnavailable,
         RetryReady,
         Open
     }
