@@ -5,7 +5,6 @@ QtObject {
     readonly property int checking: 1
     readonly property int backoff: 2
     readonly property int unavailable: 3
-    readonly property int loading: 4
 
     // ------------------------------------------------------------
     // Properties
@@ -27,6 +26,7 @@ QtObject {
     // ------------------------------------------------------------
 
     signal submitRequested()
+    signal unlockRequested()
 
     // ------------------------------------------------------------
     // Input helpers
@@ -34,7 +34,7 @@ QtObject {
 
     function appendChar(text: string): void {
         if (state !== ready && state !== backoff
-            && state !== unavailable) return
+            && state !== checking && state !== unavailable) return
         password += text
     }
 
@@ -67,26 +67,24 @@ QtObject {
             submitRequested()
             break
 
-        case LockScreenEvent.Type.AuthSuccess:
-            pendingPassword = ""
-            password = ""
-            state = loading
+        case LockScreenEvent.Type.PamSuccess:
+            unlockRequested()
             break
 
-        case LockScreenEvent.Type.AuthFailed:
+        case LockScreenEvent.Type.PamFailed:
             pendingPassword = ""
             authError = false
             attempts++
             state = backoff
             break
 
-        case LockScreenEvent.Type.AuthError:
+        case LockScreenEvent.Type.PamError:
             pendingPassword = ""
             authError = true
             state = backoff
             break
 
-        case LockScreenEvent.Type.AuthUnavailable:
+        case LockScreenEvent.Type.PamUnavailable:
             pendingPassword = ""
             state = unavailable
             break

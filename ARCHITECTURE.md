@@ -35,10 +35,8 @@ flag and no graphical-environment gate — all modules are always active.
 The graphical environment is the `desktop` module, split into submodules:
 
 - `window-manager/` — Hyprland compositor (config under its `config/`).
-- `shell/` — Quickshell (config under its `config/`), the `qslock` PAM service,
-  and a greetd greeter using the same `LockScreen/Lock.qml` UI as the session lock.
-- `wallpaper/` — Wallpapers, the `awww` daemon, `set-wallpaper`, and the
-  readiness-aware `start-desktop-wallpaper` startup command.
+- `shell/` — Quickshell (config under its `config/`) and the `qslock` PAM service.
+- `wallpaper/` — Wallpapers, the `awww` daemon, and the `set-wallpaper` script.
 - `browser/` — Web browser (zen-browser).
 - `terminal/` — Shell (zsh), prompt (starship), terminal emulators (foot, ghostty).
 - `files/` — File manager and preview tools (yazi).
@@ -51,15 +49,7 @@ The graphical environment is the `desktop` module, split into submodules:
 - `clipboard/` — Clipboard management (wl-clipboard, cliphist).
 - `controls/` — Media and brightness controls (playerctl, brightnessctl).
 
-`modules/desktop/default.nix` is the glue: graphics, polkit, and upower.
-`modules/desktop/shell/default.nix` starts greetd with Cage and a separate
-Quickshell greeter loaded from the Nix store (the greeter user cannot read the
-user's out-of-store Home Manager symlink). Authentication starts the existing
-Hyprland UWSM session. The desktop Quickshell entry point shows a full-screen
-`DesktopSplash` until the bar is created and `awww` accepts the wallpaper, then
-fades the splash away. This is a new session, so a brief blank compositor
-handoff between the greeter and desktop remains possible. The session lock
-uses `WlSessionLockSurface` and PAM; it never unlocks via the splash.
+`modules/desktop/default.nix` is the glue: SDDM, graphics, polkit, and upower.
 
 ### Virtualization module
 

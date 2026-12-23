@@ -20,5 +20,11 @@
 
   hardware.graphics.enable = true;
   security.polkit.enable = true;
+
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+
   services.upower.enable = true;
 }

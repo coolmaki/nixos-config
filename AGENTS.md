@@ -30,8 +30,8 @@ flake.nix
            │    └─ vm          — Windows 11 VM (dockur/windows via podman+KVM)
            └─ desktop
                 ├─ window-manager — Hyprland (dwindle default, togglable `focus-center` layout)
-                ├─ shell          — greetd/Cage Quickshell login, session lock, startup splash + qslock PAM
-                ├─ wallpaper      — wallpapers + readiness-aware awww startup
+                ├─ shell          — Quickshell + qslock PAM
+                ├─ wallpaper      — wallpapers + awww daemon
                 ├─ browser        — zen-browser
                 ├─ terminal       — zsh, starship, foot, ghostty
                 ├─ files          — yazi file manager
@@ -60,18 +60,6 @@ hosts to avoid a trackpad crash. Remove it once `nixos-unstable` includes the
 fix (tracked in `UPSTREAM_FIXES.md`).
 
 Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch --flake .#latte`.
-
-Boot authentication is provided by greetd/Cage running a Quickshell greeter,
-not SDDM. `modules/desktop/shell/config/LockScreen/Lock.qml` is the shared
-password/clock/status UI. The greeter authenticates through greetd and launches
-the Hyprland UWSM session; the in-session lock uses `qslock` PAM and
-`WlSessionLockSurface`. The greeter QML is copied into the Nix store, because
-the `greeter` account cannot depend on the user's out-of-store config symlink.
-After login, `DesktopSplash` covers the desktop until the bar and wallpaper
-are ready, then fades out. `start-desktop-wallpaper` waits for the awww daemon
-to advertise an output rather than sleeping for a fixed time. If startup
-fails, Escape on the splash reveals the session for recovery; on a broken
-greeter use another TTY or boot a previous NixOS generation.
 
 ## Flake inputs
 

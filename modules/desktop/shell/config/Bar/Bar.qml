@@ -5,9 +5,6 @@ import ".."
 import "../components"
 
 Scope {
-    id: root
-    signal ready()
-    Component.onCompleted: ready()
 
     // ------------------------------------------------------------
     // Exclusion Zone
