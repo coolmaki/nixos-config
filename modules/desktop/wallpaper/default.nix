@@ -1,12 +1,11 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, pkgs, inputs, ... }:
 let
   awww = inputs.awww.packages.${pkgs.stdenv.hostPlatform.system}.awww;
   setWallpaper = pkgs.writeShellApplication {
     name = "set-wallpaper";
     runtimeInputs = [ awww ];
-    text = ''
-      WALLPAPER_DIR=${lib.escapeShellArg "${config.host.repo}/modules/desktop/wallpaper"}
-    '' + builtins.readFile ../../../scripts/set-wallpaper.sh;
+    runtimeEnv.WALLPAPER_DIR = "${config.host.repo}/modules/desktop/wallpaper";
+    text = builtins.readFile ../../../scripts/set-wallpaper.sh;
   };
   startWallpaper = pkgs.writeShellApplication {
     name = "start-wallpaper";

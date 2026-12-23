@@ -31,7 +31,7 @@ flake.nix
            │    └─ vm          — Windows 11 VM (dockur/windows via podman+KVM)
            └─ desktop
                 ├─ window-manager — Hyprland (dwindle default, togglable `focus-center` layout)
-                ├─ shell          — Quickshell + qslock PAM
+                ├─ shell          — Quickshell greeter, session lock + qslock PAM
                 ├─ wallpaper      — wallpapers + awww daemon
                 ├─ browser        — zen-browser
                 ├─ terminal       — zsh, starship, foot, ghostty
@@ -62,13 +62,21 @@ fix (tracked in `UPSTREAM_FIXES.md`).
 
 Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch --flake .#latte`.
 
-Boot login uses greetd with its bundled text-only `agreety` greeter on tty1.
-After authentication it launches the Hyprland/UWSM session. Quickshell still
-runs only inside that session; do not assume there is a graphical greeter yet.
+Boot login uses greetd/Cage to run `modules/desktop/shell/config/greeter.qml`
+as a separate Quickshell instance; its implementation lives in `config/Greeter/`.
+It authenticates through greetd and starts
+the Hyprland/UWSM session only after success. The greeter QML is installed in
+the Nix store because the `greeter` user cannot depend on the user's Home
+Manager config symlink. `modules/desktop/shell/default.nix` packages
+`scripts/start-greeter.sh` unchanged as the greeter launcher and passes the
+host-specific environment variables from the greetd command. Cage and
+Quickshell logs go to the journal under `quickshell-greeter`. If it exits
+nonzero, the launcher falls back to greetd's text-only `agreety` with the
+same session command.
 `modules/desktop/shell/config/components/LockScreen.qml` owns the reusable UI;
 its state machine, events, and tests live alongside it. The separate
 `config/SessionLock/SessionLock.qml` handles `qslock` PAM and Wayland session
-locking. A Quickshell `config/Greeter/` has not been added yet.
+locking. No loading animations or transitions have been added yet.
 `modules/desktop/wallpaper/default.nix` packages the scripts in
 `scripts/start-wallpaper.sh` and `scripts/set-wallpaper.sh` as commands.
 `start-wallpaper` starts `awww-daemon`, waits until `awww query` lists an output,

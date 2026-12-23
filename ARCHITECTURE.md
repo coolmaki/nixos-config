@@ -38,8 +38,12 @@ The graphical environment is the `desktop` module, split into submodules:
 - `shell/` — Quickshell (config under its `config/`) and the `qslock` PAM service.
   `config/components/LockScreen.qml` is the reusable password/clock/status UI,
   with its state machine and tests beside it. `config/SessionLock/` wraps that
-  UI with `WlSessionLockSurface` and PAM to unlock the current session. There
-  is no Quickshell boot greeter yet.
+  UI with `WlSessionLockSurface` and PAM to unlock the current session.
+  `config/greeter.qml` enters `config/Greeter/` at the Quickshell config root
+  so shared imports remain in scope. It runs the same UI under greetd/Cage,
+  authenticating through Quickshell's greetd service and launching the
+  Hyprland/UWSM session. The
+  greeter reads its QML from the Nix store, not the user's Home Manager symlink.
 - `wallpaper/` — Wallpapers and packaging for the commands in root `scripts/`:
   `set-wallpaper` for manual changes and `start-wallpaper` for startup. The
   latter starts `awww-daemon`, waits until `awww query` advertises an output,
@@ -56,10 +60,12 @@ The graphical environment is the `desktop` module, split into submodules:
 - `clipboard/` — Clipboard management (wl-clipboard, cliphist).
 - `controls/` — Media and brightness controls (playerctl, brightnessctl).
 
-`modules/desktop/default.nix` is the glue: greetd with its built-in text-only
-`agreety` login on tty1, graphics, polkit, and upower. After authentication,
-agreety starts the existing Hyprland/UWSM session. Quickshell remains an
-in-session shell and lock screen; it is not involved in boot login yet.
+`modules/desktop/default.nix` is the glue: greetd, graphics, polkit, and
+upower. `modules/desktop/shell/default.nix` packages `scripts/start-greeter.sh`
+to launch Cage and a separate Quickshell greeter. Greeter output is sent to the
+journal as `quickshell-greeter`; if the graphical command exits with an error, the same
+greetd session falls back to the text-only `agreety` login. The existing
+Hyprland/UWSM session starts only after greetd authentication.
 
 ### Virtualization module
 
