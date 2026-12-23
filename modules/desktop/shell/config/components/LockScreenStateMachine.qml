@@ -26,7 +26,7 @@ QtObject {
     // ------------------------------------------------------------
 
     signal submitRequested()
-    signal unlockRequested()
+    signal authenticated()
 
     // ------------------------------------------------------------
     // Input helpers
@@ -67,24 +67,24 @@ QtObject {
             submitRequested()
             break
 
-        case LockScreenEvent.Type.PamSuccess:
-            unlockRequested()
+        case LockScreenEvent.Type.AuthSuccess:
+            authenticated()
             break
 
-        case LockScreenEvent.Type.PamFailed:
+        case LockScreenEvent.Type.AuthFailed:
             pendingPassword = ""
             authError = false
             attempts++
             state = backoff
             break
 
-        case LockScreenEvent.Type.PamError:
+        case LockScreenEvent.Type.AuthError:
             pendingPassword = ""
             authError = true
             state = backoff
             break
 
-        case LockScreenEvent.Type.PamUnavailable:
+        case LockScreenEvent.Type.AuthUnavailable:
             pendingPassword = ""
             state = unavailable
             break

@@ -12,6 +12,7 @@ no build/run/test cycle. Changes are applied on the target machine via
 | `system.nix` | Composition root — imports every module, defines `host.*` options |
 | `hosts/<name>/` | Per-machine definitions (hardware, bootloader, locale) |
 | `modules/<name>/` | Feature modules — all packages, services, and Home Manager config |
+| `scripts/` | Shell scripts packaged as commands by feature modules |
 | `IDEAS.md` | Future improvements; not a description of implemented features |
 
 ## Architecture
@@ -30,7 +31,7 @@ flake.nix
            │    └─ vm          — Windows 11 VM (dockur/windows via podman+KVM)
            └─ desktop
                 ├─ window-manager — Hyprland (dwindle default, togglable `focus-center` layout)
-                ├─ shell          — Quickshell + qslock PAM
+                ├─ shell          — Quickshell session lock + qslock PAM
                 ├─ wallpaper      — wallpapers + awww daemon
                 ├─ browser        — zen-browser
                 ├─ terminal       — zsh, starship, foot, ghostty
@@ -60,6 +61,20 @@ hosts to avoid a trackpad crash. Remove it once `nixos-unstable` includes the
 fix (tracked in `UPSTREAM_FIXES.md`).
 
 Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch --flake .#latte`.
+
+Boot login uses greetd with `tuigreet --background matrix` on tty1; after
+authentication it starts the existing Hyprland/UWSM session. Quickshell only
+runs inside that session; there is no graphical boot greeter.
+`modules/desktop/shell/config/components/LockScreen.qml` owns the reusable UI;
+its state machine, events, and tests live alongside it. The separate
+`config/SessionLock/SessionLock.qml` handles `qslock` PAM and Wayland session
+locking. No loading animations or transitions have been added yet.
+`modules/desktop/wallpaper/default.nix` packages the scripts in
+`scripts/start-wallpaper.sh` and `scripts/set-wallpaper.sh` as commands.
+`start-wallpaper` starts `awww-daemon`, waits until `awww query` lists an output,
+and runs `set-wallpaper 1`; manual wallpaper selection uses `set-wallpaper`.
+Startup retries only while needed, with an error if the daemon exits or stays
+unavailable, rather than a fixed sleep before every wallpaper change.
 
 ## Flake inputs
 

@@ -36,7 +36,13 @@ The graphical environment is the `desktop` module, split into submodules:
 
 - `window-manager/` — Hyprland compositor (config under its `config/`).
 - `shell/` — Quickshell (config under its `config/`) and the `qslock` PAM service.
-- `wallpaper/` — Wallpapers, the `awww` daemon, and the `set-wallpaper` script.
+  `config/components/LockScreen.qml` is the reusable password/clock/status UI,
+  with its state machine and tests beside it. `config/SessionLock/` wraps that
+  UI with `WlSessionLockSurface` and PAM to unlock the current session.
+- `wallpaper/` — Wallpapers and packaging for the commands in root `scripts/`:
+  `set-wallpaper` for manual changes and `start-wallpaper` for startup. The
+  latter starts `awww-daemon`, waits until `awww query` advertises an output,
+  then sets the initial wallpaper without relying on a fixed startup sleep.
 - `browser/` — Web browser (zen-browser).
 - `terminal/` — Shell (zsh), prompt (starship), terminal emulators (foot, ghostty).
 - `files/` — File manager and preview tools (yazi).
@@ -49,7 +55,9 @@ The graphical environment is the `desktop` module, split into submodules:
 - `clipboard/` — Clipboard management (wl-clipboard, cliphist).
 - `controls/` — Media and brightness controls (playerctl, brightnessctl).
 
-`modules/desktop/default.nix` is the glue: SDDM, graphics, polkit, and upower.
+`modules/desktop/default.nix` is the glue: greetd with text-only tuigreet
+(Matrix animation) on tty1, graphics, polkit, and upower. On successful
+authentication, greetd starts the existing Hyprland/UWSM session.
 
 ### Virtualization module
 
