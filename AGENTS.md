@@ -12,6 +12,7 @@ no build/run/test cycle. Changes are applied on the target machine via
 | `system.nix` | Composition root — imports every module, defines `host.*` options |
 | `hosts/<name>/` | Per-machine definitions (hardware, bootloader, locale) |
 | `modules/<name>/` | Feature modules — all packages, services, and Home Manager config |
+| `scripts/` | Shell scripts packaged as commands by feature modules |
 | `IDEAS.md` | Future improvements; not a description of implemented features |
 
 ## Architecture
@@ -68,6 +69,12 @@ runs only inside that session; do not assume there is a graphical greeter yet.
 its state machine, events, and tests live alongside it. The separate
 `config/SessionLock/SessionLock.qml` handles `qslock` PAM and Wayland session
 locking. A Quickshell `config/Greeter/` has not been added yet.
+`modules/desktop/wallpaper/default.nix` packages the scripts in
+`scripts/start-wallpaper.sh` and `scripts/set-wallpaper.sh` as commands.
+`start-wallpaper` starts `awww-daemon`, waits until `awww query` lists an output,
+and runs `set-wallpaper 1`; manual wallpaper selection uses `set-wallpaper`.
+Startup retries only while needed, with an error if the daemon exits or stays
+unavailable, rather than a fixed sleep before every wallpaper change.
 
 ## Flake inputs
 

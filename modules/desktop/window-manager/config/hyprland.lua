@@ -66,8 +66,7 @@ hl.on("hyprland.start", function ()
   -- Requires `kbd-backlight` script from the hardware module.
   hl.exec_cmd("kbd-backlight set 200")
   hl.exec_cmd("hyprctl setcursor capitaine-cursors 24")
-  hl.exec_cmd("awww-daemon &")
-  hl.exec_cmd("sleep 1 && set-wallpaper 1")
+  hl.exec_cmd("start-wallpaper")
   hl.exec_cmd("windowrulev2 = fullscreen, class:^(sdl-freerdp)$")
 end)
 

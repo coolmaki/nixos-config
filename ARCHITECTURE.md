@@ -40,7 +40,10 @@ The graphical environment is the `desktop` module, split into submodules:
   with its state machine and tests beside it. `config/SessionLock/` wraps that
   UI with `WlSessionLockSurface` and PAM to unlock the current session. There
   is no Quickshell boot greeter yet.
-- `wallpaper/` — Wallpapers, the `awww` daemon, and the `set-wallpaper` script.
+- `wallpaper/` — Wallpapers and packaging for the commands in root `scripts/`:
+  `set-wallpaper` for manual changes and `start-wallpaper` for startup. The
+  latter starts `awww-daemon`, waits until `awww query` advertises an output,
+  then sets the initial wallpaper without relying on a fixed startup sleep.
 - `browser/` — Web browser (zen-browser).
 - `terminal/` — Shell (zsh), prompt (starship), terminal emulators (foot, ghostty).
 - `files/` — File manager and preview tools (yazi).
