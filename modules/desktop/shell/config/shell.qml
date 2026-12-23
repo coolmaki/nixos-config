@@ -2,11 +2,11 @@ import Quickshell
 import "Bar"
 import "Launcher"
 import "PowerMenu"
-import "LockScreen"
+import "SessionLock"
 
 Scope {
     Bar {}
     Launcher {}
     PowerMenu {}
-    LockScreen {}
+    SessionLock {}
 }

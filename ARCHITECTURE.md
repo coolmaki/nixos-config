@@ -36,6 +36,10 @@ The graphical environment is the `desktop` module, split into submodules:
 
 - `window-manager/` — Hyprland compositor (config under its `config/`).
 - `shell/` — Quickshell (config under its `config/`) and the `qslock` PAM service.
+  `config/components/LockScreen.qml` is the reusable password/clock/status UI,
+  with its state machine and tests beside it. `config/SessionLock/` wraps that
+  UI with `WlSessionLockSurface` and PAM to unlock the current session. There
+  is no Quickshell boot greeter yet.
 - `wallpaper/` — Wallpapers, the `awww` daemon, and the `set-wallpaper` script.
 - `browser/` — Web browser (zen-browser).
 - `terminal/` — Shell (zsh), prompt (starship), terminal emulators (foot, ghostty).

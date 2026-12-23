@@ -8,10 +8,10 @@ TestCase {
     readonly property int inputConst: 0
     readonly property int backspaceConst: 1
     readonly property int submitConst: 2
-    readonly property int pamSuccessConst: 3
-    readonly property int pamFailedConst: 4
-    readonly property int pamErrorConst: 5
-    readonly property int pamUnavailableConst: 6
+    readonly property int authSuccessConst: 3
+    readonly property int authFailedConst: 4
+    readonly property int authErrorConst: 5
+    readonly property int authUnavailableConst: 6
     readonly property int retryReadyConst: 7
     readonly property int openConst: 8
 
@@ -155,48 +155,48 @@ TestCase {
     }
 
     // ------------------------------------------------------------
-    // PAM results
+    // Authentication results
     // ------------------------------------------------------------
 
-    function test_pam_success() {
+    function test_auth_success() {
         lm.state = stateCheckingConst
         lm.pendingPassword = "secret"
-        var unlocked = false
-        lm.onUnlockRequested.connect(function() { unlocked = true })
-        lm.dispatch(ev(pamSuccessConst))
-        verify(unlocked)
+        var authenticated = false
+        lm.onAuthenticated.connect(function() { authenticated = true })
+        lm.dispatch(ev(authSuccessConst))
+        verify(authenticated)
     }
 
-    function test_pam_failed() {
+    function test_auth_failed() {
         lm.state = stateCheckingConst
         lm.pendingPassword = "secret"
-        lm.dispatch(ev(pamFailedConst))
+        lm.dispatch(ev(authFailedConst))
         compare(lm.state, stateBackoffConst)
         compare(lm.attempts, 1)
         compare(lm.pendingPassword, "")
         verify(!lm.authError)
     }
 
-    function test_pam_failed_increments() {
+    function test_auth_failed_increments() {
         lm.attempts = 3
         lm.state = stateCheckingConst
-        lm.dispatch(ev(pamFailedConst))
+        lm.dispatch(ev(authFailedConst))
         compare(lm.attempts, 4)
     }
 
-    function test_pam_error() {
+    function test_auth_error() {
         lm.state = stateCheckingConst
         lm.pendingPassword = "secret"
-        lm.dispatch(ev(pamErrorConst))
+        lm.dispatch(ev(authErrorConst))
         compare(lm.state, stateBackoffConst)
         compare(lm.pendingPassword, "")
         verify(lm.authError)
     }
 
-    function test_pam_unavailable() {
+    function test_auth_unavailable() {
         lm.state = stateCheckingConst
         lm.pendingPassword = "secret"
-        lm.dispatch(ev(pamUnavailableConst))
+        lm.dispatch(ev(authUnavailableConst))
         compare(lm.state, stateUnavailableConst)
         compare(lm.pendingPassword, "")
     }
@@ -265,7 +265,7 @@ TestCase {
     }
 
     function test_open_resets_from_checking() {
-        // After PamSuccess the caller must dispatch Open to reset.
+        // After AuthSuccess the caller must dispatch Open to reset.
         // This simulates the unlock-then-relock lifecycle.
         lm.state = stateCheckingConst
         lm.password = "abc"

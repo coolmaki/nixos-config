@@ -64,6 +64,10 @@ Build: `sudo nixos-rebuild switch --flake .#nano` or `sudo nixos-rebuild switch 
 Boot login uses greetd with its bundled text-only `agreety` greeter on tty1.
 After authentication it launches the Hyprland/UWSM session. Quickshell still
 runs only inside that session; do not assume there is a graphical greeter yet.
+`modules/desktop/shell/config/components/LockScreen.qml` owns the reusable UI;
+its state machine, events, and tests live alongside it. The separate
+`config/SessionLock/SessionLock.qml` handles `qslock` PAM and Wayland session
+locking. A Quickshell `config/Greeter/` has not been added yet.
 
 ## Flake inputs
 
